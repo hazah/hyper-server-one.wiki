@@ -12,7 +12,7 @@ This architecture presents an integrated framework that seamlessly fuses the pri
    - **EntityAdapters**: Handle all state change domain events within the DDD layer.
    - **Selectors**: Function as query interfaces and play a crucial role in domain state initialization.
 
-2. **Domain-Driven Design (DDD)**:
+2. **Domain-Driven Design (DDD)**: Serves the business layer.
    - **Entities and Aggregate Roots**: Are instantiated and overseen by a Factory layer, which translates state data into domain-centric entities and emits change state domain events.
    - **Domain Services**: Envelop complex business logic and are activated by Thunks or Listeners and emits non change state domain events.
    - **Application Services**: Administer application-level transaction logic and are orchestrated by either Thunks or Listeners and emit non change state domain events.
