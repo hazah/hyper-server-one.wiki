@@ -49,3 +49,25 @@ This architecture presents an integrated framework that seamlessly fuses the pri
 2. **REST Integration**: The architecture can optionally present itself as a RESTful service, enhancing its versatility in mixed-technology landscapes.
 3. **Real-time Synchronization**: Designed for real-time state synchronization, the architecture supports concurrent state across multiple instances, irrespective of whether they are client or server-based.
 4. **Server-Client-Proxy Complementarity**: Allows instances of itself to serve as Clients, Servers and Proxies that integrate into a network that has redundancy and work delegation across all its nodes.
+
+### Application Web Presentation Logic
+
+#### Core Components
+
+1. **React Router (>=6.4)**: Functions as the cornerstone for presentation state management.
+   - **Application UI**: Dispatches command actions to change application state and uses selectors to query application state.
+   - **Translation**: Transforms data returned from selectors to service the requested presentation (HTTP, HTML, JSONAPI, etc...).
+
+2. **React (>=18.2)**: Encompasses the visual presentation logic using HTML, JSX and and CSS.
+   - **Presentation UI**: Obtains presentation information from the router and uses it to construct screens for interaction
+   - **User Interaction**: Interprets user onscreen actions and submits the information to the router for processing.
+
+#### Operational Workflow
+
+1. **Initialization**: .
+
+#### Isomorphic Properties
+
+1. **Server-Client Symmetry**: The isomorphic nature of the architecture facilitates fluid transitions between client-side and server-side rendering.
+2. **REST Integration**: The architecture can optionally present itself as a RESTful service, enhancing its versatility in mixed-technology landscapes.
+3. **Server-Client-Proxy Complementarity**: Allows instances of itself to serve as Clients, Servers and Proxies that integrate into a network that has redundancy and work delegation across all its nodes.
