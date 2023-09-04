@@ -40,7 +40,7 @@ This architecture presents an integrated framework that seamlessly fuses the pri
 5. **Event Handling**: Thunks, Listeners and the Entity Adapter function as event handlers; Thunks activate domain services, Listeners operate as sagas whereas the Entity Adapter changes the state in the store.
 6. **State Updates**: Alterations to state are channeled via domain event actions through the Redux Entity Adapter, which consequently updates the corresponding PouchDB databases for durable storage.
 7. **Event Sourcing**: The architecture preserves a chronological log of key state transition actions for auditing or state reconstitution purposes.
-8. **State Snapshotting:**: The architecture takes a snapshot of the entire state at specifically desired point in time, allowing for quicker restoration from event replay starting from that specifically captured point in time.
+8. **State Snapshotting**: The architecture takes a snapshot of the entire state at specifically desired point in time, allowing for quicker restoration from event replay starting from that specifically captured point in time.
 8. **Querying**: Business-related queries are executed through Selectors, serving effectively as read-models.
 
 #### Isomorphic Properties
