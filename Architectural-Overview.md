@@ -66,6 +66,12 @@ This architecture presents an integrated framework that seamlessly fuses the pri
 
 #### Operational Workflow
 
+##### Server
+
+1. **Initialization**: .
+
+##### Client
+
 1. **Initialization**: .
 
 #### Isomorphic Properties
