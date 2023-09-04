@@ -1,6 +1,6 @@
 ### Application Business Logic
 
-This architecture presents an integrated framework that seamlessly fuses the principles of Domain-Driven Design (DDD), Event Sourcing, and Command Query Responsibility Segregation (CQRS) with the robust capabilities of Redux. Utilizing PouchDB for state persistence, the architecture delivers an event-driven, state-cached, isomorphic application infrastructure. This framework is adept at handling both client-side and server-side functionalities and allows for real-time synchronization between various combinations of client and server instances.
+This architecture presents an integrated framework that seamlessly fuses the principles of Domain-Driven Design (DDD), Event Sourcing, and Command Query Responsibility Segregation (CQRS) with the robust capabilities of Redux. Utilizing PouchDB for state persistence, the architecture delivers an event-driven, state-cached, isomorphic application infrastructure. This framework is adept at handling both client-side and server-side functionalities and allows for real-time synchronization and/or delegation between various combinations of client and server instances.
 
 #### Core Components
 
@@ -48,4 +48,4 @@ This architecture presents an integrated framework that seamlessly fuses the pri
 1. **Server-Client Symmetry**: The isomorphic nature of the architecture facilitates fluid transitions between client-side and server-side executions.
 2. **REST Integration**: The architecture can optionally present itself as a RESTful service, enhancing its versatility in mixed-technology landscapes.
 3. **Real-time Synchronization**: Designed for real-time state synchronization, the architecture supports concurrent state across multiple instances, irrespective of whether they are client or server-based.
-4. **Server-Client-Proxy Complementarity**: Allows instances of itself to serve as Clients, Servers and Proxies that can delegate work to one another.
+4. **Server-Client-Proxy Complementarity**: Allows instances of itself to serve as Clients, Servers and Proxies that integrate into a network that has redundancy and work delegation across all its nodes.
