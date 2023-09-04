@@ -1,6 +1,6 @@
 ### Application Business Logic
 
-This architecture presents an integrated framework that seamlessly fuses the principles of Domain-Driven Design (DDD), Event Sourcing, and Command Query Responsibility Segregation (CQRS) with the robust capabilities of Redux. Utilizing PouchDB for state persistence, the architecture delivers an event-driven, state-cached, isomorphic application infrastructure. This framework is adept at handling both client-side and server-side functionalities and allows for real-time synchronization and/or delegation between various combinations of client and server instances.
+The application architecture presents an integrated framework that seamlessly fuses the principles of Domain-Driven Design (DDD), Event Sourcing, and Command Query Responsibility Segregation (CQRS) with the robust capabilities of Redux. Utilizing PouchDB for state persistence, the architecture delivers an event-driven, state-cached, isomorphic application infrastructure. This framework is adept at handling both client-side and server-side functionalities and allows for real-time synchronization and/or delegation between various combinations of client and server instances.
 
 #### Core Components
 
@@ -51,6 +51,8 @@ This architecture presents an integrated framework that seamlessly fuses the pri
 4. **Server-Client-Proxy Complementarity**: Allows instances of itself to serve as Clients, Servers and Proxies that integrate into a network that has redundancy and work delegation across all its nodes.
 
 ### Application Web Presentation Logic
+
+The presentation architecture provides a seamless presentation framework that agnostic of whether it's being used as a native client, a web client in the form of PWA, SPA or MPA, an API or a Proxy server using the sophisticated capabilities provides through React. Taking advantage of the advanced data APIs provided by React Router to communicate with the application layer in isolation, while forwarding the information to presentation components, the architecture delivers isomorphic application infrastructure. This framework is adept at handling both client-side and server-side functionalities and allows for delegation between various combinations of client and server instances.
 
 #### Core Components
 
