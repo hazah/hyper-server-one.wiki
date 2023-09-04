@@ -71,3 +71,9 @@ This architecture presents an integrated framework that seamlessly fuses the pri
 1. **Server-Client Symmetry**: The isomorphic nature of the architecture facilitates fluid transitions between client-side and server-side rendering.
 2. **REST Integration**: The architecture can optionally present itself as a RESTful service, enhancing its versatility in mixed-technology landscapes.
 3. **Server-Client-Proxy Complementarity**: Allows instances of itself to serve as Clients, Servers and Proxies that integrate into a network that has redundancy and work delegation across all its nodes.
+4. **Platform Agnosticism**: The application can be deployed as a Native client on a device,
+   - as a Progressive Web Application client on a device
+   - as an Single Page Application on modern browsers with JavaScript enabled
+   - as Multi Page Application on modern browsers with JavaScript disabled
+   - as REST API servers that service PWA and SPA clients
+   - as REST API Proxy servers that delegate work to another REST API instance.
