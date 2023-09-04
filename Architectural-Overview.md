@@ -62,6 +62,8 @@ This architecture presents an integrated framework that seamlessly fuses the pri
    - **Presentation UI**: Obtains presentation information from the router and uses it to construct screens for interaction
    - **User Interaction**: Interprets user onscreen actions and submits the information to the router for processing.
 
+3. **Express**: Provides API endpoints and client functionality on the server through Server Side Rendering.
+
 #### Operational Workflow
 
 1. **Initialization**: .
