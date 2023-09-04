@@ -1,0 +1,51 @@
+### Application Business Logic
+
+This architecture presents an integrated framework that seamlessly fuses the principles of Domain-Driven Design (DDD), Event Sourcing, and Command Query Responsibility Segregation (CQRS) with the robust capabilities of Redux. Utilizing PouchDB for state persistence, the architecture delivers an event-driven, state-cached, isomorphic application infrastructure. This framework is adept at handling both client-side and server-side functionalities and allows for real-time synchronization between various combinations of client and server instances.
+
+#### Core Components
+
+1. **Redux**: Functions as the cornerstone for state management.
+   - **Actions**: Serve dual roles as commands from external systems and as internal domain events.
+   - **Middleware**: Manages event sourcing, state synchronization, and state snapshotting.
+   - **Thunks**: Action handlers that act as conduits, directing command actions towards application services and domain event actions towards domain services within the DDD layer.
+   - **Listeners**: Function as sagas within the DDD layer.
+   - **EntityAdapters**: Handle all state change domain events within the DDD layer.
+   - **Selectors**: Function as query interfaces and play a crucial role in domain state initialization.
+
+2. **Domain-Driven Design (DDD)**:
+   - **Entities and Aggregate Roots**: Are instantiated and overseen by a Factory layer, which translates state data into domain-centric entities and emits change state domain events.
+   - **Domain Services**: Envelop complex business logic and are activated by Thunks or Listeners and emits non change state domain events.
+   - **Application Services**: Administer application-level transaction logic and are orchestrated by either Thunks or Listeners and emit non change state domain events.
+   - **Domain Events**: Are significant business milestones captured through actions, capable of initiating a change of state, other domain services and sagas.
+   - **Repository**: Realized through Redux's Entity Adapter, it facilitates the selectors and handling data update domain events.
+   - **Sagas**: Implemented as Listeners, these model intricate, long-term business processes.
+
+3. **CQRS**: Forms the user interface layer.
+   - **Commands**: Are actions initiated via the UI to trigger system state alterations through internal DDD business logic.
+   - **Queries**: Implemented through Selectors, they furnish precise, real-time system state information to the UI.
+
+4. **PouchDB**: Serves as the persistence mechanism.
+   - **State Restoration**: Enables the recovery of the initial entity state at application launch.
+   - **State Snapshot**: Enables the recovery of the entire store state from a specific point.
+   - **Event Sourcing**: Records and replays pivotal state transitions.
+   - **Store Synchronization**: Permits a plurality of stores to maintain congruent local states.
+   - **Backup & Redundancy**: Permits replication of data which can serve as a live backup and facilitate redundancy in case of failures.
+
+#### Operational Workflow
+
+1. **Initialization**: At application start-up or upon server request, the state is either initialized or retrieved from PouchDB entity cache directly, or through a snapshot and event replay, rendering the system both resilient and rapid to deploy.
+2. **User Interaction**: Users engage with the system, prompting the dispatch of Redux command actions.
+3. **Command Handling**: Thunks serve as the command handlers, invoking suitable DDD application services.
+4. **Domain Logic Execution**: Application services coordinate entities and domain services to execute business logic, possibly emitting Domain Events.
+5. **Event Handling**: Thunks, Listeners and the Entity Adapter function as event handlers; Thunks activate domain services, Listeners operate as sagas whereas the Entity Adapter changes the state in the store.
+6. **State Updates**: Alterations to state are channeled via domain event actions through the Redux Entity Adapter, which consequently updates the corresponding PouchDB databases for durable storage.
+7. **Event Sourcing**: The architecture preserves a chronological log of key state transition actions for auditing or state reconstitution purposes.
+8. **State Snapshotting:**: The architecture takes a snapshot of the entire state at specifically desired point in time, allowing for quicker restoration from event replay starting from that specifically captured point in time.
+8. **Querying**: Business-related queries are executed through Selectors, serving effectively as read-models.
+
+#### Isomorphic Properties
+
+1. **Server-Client Symmetry**: The isomorphic nature of the architecture facilitates fluid transitions between client-side and server-side executions.
+2. **REST Integration**: The architecture can optionally present itself as a RESTful service, enhancing its versatility in mixed-technology landscapes.
+3. **Real-time Synchronization**: Designed for real-time state synchronization, the architecture supports concurrent state across multiple instances, irrespective of whether they are client or server-based.
+4. **Server-Client-Proxy Complementarity**: Allows instances of itself to serve as Clients, Servers and Proxies that can delegate work to one another.
