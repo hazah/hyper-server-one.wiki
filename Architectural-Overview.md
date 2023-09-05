@@ -106,9 +106,11 @@ The persistence architecture is designed to utilize the robust capabilities of P
 
 #### Core Components
 
-1. **CouchDB**
+1. **CouchDB**: Functions as the backend database instance container.
+   - **Sync**: Synchronization with a CouchDB instance on a server allows the same data to exist in parallel as multiple instances.
+   - **Distributed**: Distribution across many servers allows the same database to exist in parallel as multiple instances.
 2. **PouchDB**
 
 #### Isomorphic Properties
 
-1. ****: .
+1. **Sync**: PouchDB can synchronize with any other PouchDB or CouchDB instance it has access to which means the same client application data can exist in both server and client contexts allowing the client to be active in those contexts at the same time.
