@@ -69,8 +69,9 @@ The presentation architecture offers a seamless framework that is agnostic to it
 #### Operational Workflow
 
 1. **Initialization**: At application start-up or upon server request, the state is either initialized or hydrated, rendering the system both resilient and rapid to render.
-2. **User Interaction**: Users engage with the system, prompting the invocation of actions.
+2. **User Interaction**: Users engage with the rendered interface screen, prompting the invocation of actions.
 3. **Querying**: Business-related queries are executed through Selectors, invoked and responded with by loaders.
+4. **Client Reactivity**: On the client the screen reacts to the new state while on the server a new screen is rendered and sent as a response.
 
 #### Isomorphic Properties
 
