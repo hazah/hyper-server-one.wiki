@@ -85,7 +85,7 @@ The presentation architecture offers a seamless framework that is agnostic to it
    - as REST API servers that service PWA and SPA clients
    - as REST API Proxy servers that delegate work to another REST API instance.
 
-### Native Client
+### Native Application Client
 
 Introduction
 
@@ -100,9 +100,9 @@ Introduction
    - as a Native Desktop client on Windows, MacOS and Linux.
    - as a Native Mobile client on Android and iOS.
 
-### Distributed Persistence
+### Application Persistence
 
-Introduction
+The persistence architecture is designed to utilize the capabilities of PouchDB and CouchDB in a complementary fashion. This integration allows for a broad range of persistence configurations, from standalone clients running on native platforms with self-contained data storage, to distributed systems that utilize CouchDB's multi-node, real-time data synchronization across the web. The architecture is capable of supporting various configurations, whether they are fully isolated, fully distributed, or any hybrid of the two. By leveraging PouchDB's strong local storage and offline capabilities with CouchDB's distributed database features, the persistence layer aims to provide a scalable, reliable, and adaptable solution for complex data storage and synchronization between various associations of client and server instances.
 
 #### Core Components
 
