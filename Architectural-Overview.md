@@ -83,3 +83,11 @@ The presentation architecture offers a seamless framework that is agnostic to it
    - as Multi Page Application on modern browsers with JavaScript disabled
    - as REST API servers that service PWA and SPA clients
    - as REST API Proxy servers that delegate work to another REST API instance.
+
+### Native Client
+
+#### Isomorphic Properties
+
+1. **Platform Agnosticism**: The application can be deployed
+   - as a Native Desktop Application on Windows, MacOS and Linux.
+   - as a Native Mobile Application on Android and iOS.
