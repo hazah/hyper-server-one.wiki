@@ -87,8 +87,24 @@ The presentation architecture offers a seamless framework that is agnostic to it
 
 ### Native Client
 
+Introduction
+
+#### Core Components
+
+1. **Electron**
+2. **Capacitor**
+
 #### Isomorphic Properties
 
 1. **Platform Agnosticism**: The application can be deployed
    - as a Native Desktop client on Windows, MacOS and Linux.
    - as a Native Mobile client on Android and iOS.
+
+### Distributed Persistence
+
+Introduction
+
+#### Core Components
+
+1. **CouchDB**
+2. **PouchDB**
