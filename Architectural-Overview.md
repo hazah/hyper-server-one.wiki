@@ -89,5 +89,5 @@ The presentation architecture offers a seamless framework that is agnostic to it
 #### Isomorphic Properties
 
 1. **Platform Agnosticism**: The application can be deployed
-   - as a Native Desktop Application on Windows, MacOS and Linux.
-   - as a Native Mobile Application on Android and iOS.
+   - as a Native Desktop client on Windows, MacOS and Linux.
+   - as a Native Mobile client on Android and iOS.
