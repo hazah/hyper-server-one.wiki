@@ -46,8 +46,25 @@ const addMessageToConversation = createService(
         serviceAPI.users.repository.selectById(senderId)
     );
 
-    // let the entity handle the domain logic
-    serviceAPI.dispatch(conversation.addMessage(sender, messageContent));
+    // from this point on, domain events are recorded until the
+    // transaction is committed.
+    const transaction = serviceAPI.startTransaction((error) => {
+        // custom rollback logic
+    );
+
+    try {
+        // let the entity handle the domain logic
+        serviceAPI.dispatch(conversation.addMessage(sender, messageContent));
+        
+        // dispatch domain events, we have success
+        serviceAPI.commitTransaction(transaction);
+    } catch (error) {
+        // we have failed to fulfil our one and only job
+        serviceAPI.rollbackTransaction(transaction, error);
+
+        // may as well own up to it
+        serviceAPI.dispatch(serviceAPI.error(error));
+    }
   }
 );
 ```
