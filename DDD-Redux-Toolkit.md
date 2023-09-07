@@ -1,3 +1,37 @@
+## Domain Events
+
+```typescript
+const messageAddedToConversation = createDomainEvent('conversation/message/added');
+```
+
+## Entities
+
+```typescript
+const conversation = createEntity({
+    name: 'conversation',
+    plural: 'conversations',
+    actions: {
+        addMessage: async (sender: User, messageContent: MessageContent, entityAPI) => {
+            const id = generateId(sender, message);
+            const payload = {
+                id,
+                conversationId: entityAPI.entity.id,
+                senderId: sender.id,
+                messageContent
+            };
+
+            // lets the underlying Redux Toolkit's EntityAdapter handle persistence to the store
+            entityAPI.dispatch(entityAPI.messages.addOne(payload));
+
+            // let the rest of the system know we have a new message in a conversation by a sender
+            entityAPI.dispatch(messageAddedToConversation(id, entityAPI.entity.id, sender.id));
+        }
+    }
+});
+```
+
+## Application Services
+
 ```typescript
 const addMessageToConversation = createService(
   'conversation/message/add',
@@ -13,7 +47,7 @@ const addMessageToConversation = createService(
     );
 
     // let the entity handle the domain logic
-    serviceAPI.dispatch(conversation.add(sender, message));
+    serviceAPI.dispatch(conversation.addMessage(sender, messageContent));
   }
 );
 ```
