@@ -88,7 +88,7 @@ const conversation = createAggregate({
         },
         mutators: conversationAdapter,
         hasMany: {
-            messages,
+            message,
             participants: user
         }
     },
