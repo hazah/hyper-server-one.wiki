@@ -7,7 +7,7 @@ const messageAddedToConversation = createDomainEvent('conversation/message/added
 ## Entities
 
 ```typescript
-import { getAllUserIds } from '../slices/conversation'; // getAllUserIds is a selector
+import { getAllUserIds, entityAdapter } from '../slices/conversation'; // getAllUserIds is a selector
 
 const conversation = createEntity({
     name: 'conversation',
@@ -30,6 +30,7 @@ const conversation = createEntity({
         }
     },
     selectors: {
+        ...entityAdapter.getSelectors(state => state.conversations),
         getAllUserIds
     }
 });
@@ -42,7 +43,7 @@ const addMessageToConversation = createService(
   'conversation/message/add',
   async (senderId: number, conversationId: number, messageContent: MessageContent, serviceAPI) => {
     // if conversation does not exist in redux store, throws exception
-    const conversation = serviceAPI.conversations.selectById(conversationId;
+    const conversation = serviceAPI.conversations.selectById(conversationId);
 
     // if user does not exist in redux store, throws exception
     const sender = serviceAPI.users.selectById(senderId);
@@ -63,7 +64,7 @@ const addMessageAndNotifyUsers = createService(
     
     // from this point on, domain events are recorded but not dispatched
     // until the transaction is committed.
-    const transaction = serviceAPI.startTransaction((error) => {
+    const transaction = serviceAPI.startTransaction(error => {
         // custom rollback logic
     );
 
@@ -80,11 +81,11 @@ const addMessageAndNotifyUsers = createService(
         serviceAPI.dispatch(notifyUsers(allUserIds, `New message in conversation ${conversationId}`));
 
         // Commit the transaction. All domain events are dispatched here
-        serviceAPI.commitTransaction(transaction);
+        transaction.commit();
 
     } catch (error) {
       // Rollback and report the error
-      serviceAPI.rollbackTransaction(transaction, error);
+      transaction.rollback(error);
       serviceAPI.dispatch(serviceAPI.error(error));
     }
   }
