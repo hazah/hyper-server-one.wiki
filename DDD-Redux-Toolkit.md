@@ -4,6 +4,31 @@
 const messageAddedToConversation = createDomainEvent('conversation/message/added');
 ```
 
+## Values
+
+```typescript
+
+const messageContent = createValue({
+    name: 'message/content',
+    value: {
+        text: 'string'
+    }
+});
+
+```
+
+## Policies
+
+```typescript
+
+const canAddMessageToConversation = createPolicy(
+    'canAddMessageToConversation',
+    (sender, conversation, policyAPI) => {
+        return conversation.participants.selectById(sender.id);
+    }
+);
+```
+
 ## Entities
 
 ```typescript
@@ -15,6 +40,13 @@ const message = createEntity({
     plural: 'messages',
     selectors: messageAdapter.getSelectors(state => state.messages),
     mutators: messageAdapter
+    belongsTo: {
+        conversation,
+        sender: user
+    }
+    state: {
+        messageContent
+    }
 });
 
 const conversation = createAggregate({
@@ -22,7 +54,7 @@ const conversation = createAggregate({
         name: 'conversation',
         plural: 'conversations',
         actions: {
-        addMessage: async (sender: User, messageContent: MessageContent, entityAPI) => {
+        addMessage: async (sender, messageContent, entityAPI) => {
                 const id = generateId(sender, message);
                 const payload = {
                     id,
@@ -42,7 +74,11 @@ const conversation = createAggregate({
             ...conversationAdapter.getSelectors(state => state.conversations),
             getAllUserIds
         },
-        mutators: conversationAdapter
+        mutators: conversationAdapter,
+        hasMany: {
+            messages,
+            participants: user
+        }
     },
     entities: [ message ]
 });
@@ -59,6 +95,9 @@ const addMessageToConversation = createService(
 
     // if user does not exist in redux store, throws exception
     const sender = serviceAPI.users.selectById(senderId);
+
+    // check with our policy. It will throw if the predicate returns false.
+    serviceAPI.dispatch(canAddMessageToConversation(sender, conversation));
 
     // let the entity handle the dirty work
     serviceAPI.dispatch(conversation.addMessage(sender, messageContent));
@@ -121,6 +160,42 @@ const addMessageAndNotifyUsers = createService(
         }
     }
 );*/
+```
 
+## Event Listeners/Sagas
 
+```typescript
+import { createEventHandler } from 'your-event-handler-library'; // Replace with the actual import
+import { messageAddedToConversation } from './domain-events'; // Assuming you've defined this domain event
+
+const handleMessageAdded = createEventHandler({
+  event: messageAddedToConversation,
+  handler: async (event, handlerAPI) => {
+    console.log(`Handling event: ${event.type}`);
+    
+    // Logging details about the message added
+    const { messageId, conversationId, senderId } = event.payload;
+    console.log(`Message ID: ${messageId}, Conversation ID: ${conversationId}, Sender ID: ${senderId}`);
+
+    // Cancel any other running handlers if needed
+    handlerAPI.cancelActiveHandlers();
+    
+    // Use condition to wait for some other action or state change
+    if (await handlerAPI.condition(matchSomeOtherActionOrState)) {
+      // Perform some action based on the condition being met
+      handlerAPI.dispatch(someOtherAction(additionalData));
+    }
+
+    // You could also spawn "child tasks" as described in the original listenerMiddleware
+    const task = handlerAPI.fork(async (forkAPI) => {
+      await forkAPI.delay(5);
+      return 42;
+    });
+
+    const result = await task.result;
+    if (result.status === 'ok') {
+      console.log('Child succeeded: ', result.value);
+    }
+  },
+});
 ```
