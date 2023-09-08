@@ -2,6 +2,11 @@
 
 ```typescript
 const messageAddedToConversation = createDomainEvent('conversation/message/added');
+```
+
+## Domain Errors
+```typescript
+// dispatching any one of these will cause an exception to be thrown
 const userIsNotParticipantInConversation = createDomainError('conversation/message/add/user_not_participant');
 const userDoesNotExist = createDomainError('user/does_not_exist');
 const conversationDoesNotExist = createDomainError('conversation/does_not_exist');
