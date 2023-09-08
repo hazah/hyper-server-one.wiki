@@ -42,14 +42,10 @@ const addMessageToConversation = createService(
   'conversation/message/add',
   async (senderId: number, conversationId: number, messageContent: MessageContent, serviceAPI) => {
     // if conversation does not exist in redux store, throws exception
-    const conversation = serviceAPI.conversations.factory.create(
-        serviceAPI.conversations.repository.selectById(conversationId)
-    );
+    const conversation = serviceAPI.conversations.selectById(conversationId;
 
     // if user does not exist in redux store, throws exception
-    const sender = serviceAPI.users.factory.create(
-        serviceAPI.users.repository.selectById(senderId)
-    );
+    const sender = serviceAPI.users.selectById(senderId);
 
     // let the entity handle the dirty work
     serviceAPI.dispatch(conversation.addMessage(sender, messageContent));
@@ -65,8 +61,8 @@ const addMessageAndNotifyUsers = createService(
   'conversation/message/addAndNotify',
   async (senderId: number, conversationId: number, messageContent: MessageContent, serviceAPI) => {
     
-    // from this point on, domain events are recorded until the
-    // transaction is committed.
+    // from this point on, domain events are recorded but not dispatched
+    // until the transaction is committed.
     const transaction = serviceAPI.startTransaction((error) => {
         // custom rollback logic
     );
@@ -75,19 +71,15 @@ const addMessageAndNotifyUsers = createService(
         // Use the domain service to add a message
         serviceAPI.dispatch(addMessageToConversation(senderId, conversationId, messageContent));
 
-        const conversation = serviceAPI.conversations.factory.create(
-            serviceAPI.conversations.repository.selectById(conversationId)
-        );
+        const conversation = serviceAPI.conversations.selectById(conversationId);
+
         // Fetch the IDs of all users involved in this conversation
         const allUserIds = conversation.getAllUserIds();
 
-        // Use some method to notify all the users
-        allUserIds.forEach(userId => {
-            // uses the domain service to notify users
-            serviceAPI.dispatch(notifyUser(userId, `New message in conversation ${conversationId}`));
-        });
+        // Uses the domain service to notify users
+        serviceAPI.dispatch(notifyUsers(allUserIds, `New message in conversation ${conversationId}`));
 
-        // Commit the transaction
+        // Commit the transaction. All domain events are dispatched here
         serviceAPI.commitTransaction(transaction);
 
     } catch (error) {
