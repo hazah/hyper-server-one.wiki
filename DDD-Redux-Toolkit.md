@@ -165,9 +165,6 @@ const addMessageAndNotifyUsers = createService(
 ## Event Listeners/Sagas
 
 ```typescript
-import { createEventHandler } from 'your-event-handler-library'; // Replace with the actual import
-import { messageAddedToConversation } from './domain-events'; // Assuming you've defined this domain event
-
 const handleMessageAdded = createEventHandler({
   event: messageAddedToConversation,
   handler: async (event, handlerAPI) => {
