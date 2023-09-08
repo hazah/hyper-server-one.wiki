@@ -39,11 +39,11 @@ const message = createEntity({
     name: 'message',
     plural: 'messages',
     selectors: messageAdapter.getSelectors(state => state.messages),
-    mutators: messageAdapter
+    mutators: messageAdapter,
     belongsTo: {
         conversation,
         sender: user
-    }
+    },
     state: {
         messageContent
     }
