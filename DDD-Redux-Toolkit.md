@@ -7,6 +7,8 @@ const messageAddedToConversation = createDomainEvent('conversation/message/added
 ## Entities
 
 ```typescript
+import { getAllUserIds } from '../slices/conversation'; // getAllUserIds is a selector
+
 const conversation = createEntity({
     name: 'conversation',
     plural: 'conversations',
@@ -15,7 +17,7 @@ const conversation = createEntity({
             const id = generateId(sender, message);
             const payload = {
                 id,
-                conversationId: entityAPI.entity.id,
+                conversationId: entityAPI.entity().id,
                 senderId: sender.id,
                 messageContent
             };
@@ -24,13 +26,16 @@ const conversation = createEntity({
             entityAPI.dispatch(entityAPI.messages.addOne(payload));
 
             // let the rest of the system know we have a new message in a conversation by a sender
-            entityAPI.dispatch(messageAddedToConversation(id, entityAPI.entity.id, sender.id));
+            entityAPI.dispatch(messageAddedToConversation(id, entityAPI.entity().id, sender.id));
         }
+    },
+    selectors: {
+        getAllUserIds
     }
 });
 ```
 
-## Application Services
+## Domain Services
 
 ```typescript
 const addMessageToConversation = createService(
@@ -47,24 +52,50 @@ const addMessageToConversation = createService(
     );
 
     // from this point on, domain events are recorded until the
+    serviceAPI.dispatch(conversation.addMessage(sender, messageContent));
+  }
+);
+```
+
+## Application Services
+
+```typescript
+// Application Service for adding a message to a conversation and notifying users
+const addMessageAndNotifyUsers = createService(
+  'conversation/message/addAndNotify',
+  async (senderId: number, conversationId: number, messageContent: MessageContent, serviceAPI) => {
+    
+    // from this point on, domain events are recorded until the
     // transaction is committed.
     const transaction = serviceAPI.startTransaction((error) => {
         // custom rollback logic
     );
 
     try {
-        // let the entity handle the domain logic
-        serviceAPI.dispatch(conversation.addMessage(sender, messageContent));
-        
-        // dispatch domain events, we have success
-        serviceAPI.commitTransaction(transaction);
-    } catch (error) {
-        // we have failed to fulfil our one and only job
-        serviceAPI.rollbackTransaction(transaction, error);
+        // Use the domain service to add a message
+        serviceAPI.dispatch(addMessageToConversation(senderId, conversationId, messageContent));
 
-        // may as well own up to it
-        serviceAPI.dispatch(serviceAPI.error(error));
+        const conversation = serviceAPI.conversations.factory.create(
+            serviceAPI.conversations.repository.selectById(conversationId)
+        );
+        // Fetch the IDs of all users involved in this conversation
+        const allUserIds = conversation.getAllUserIds();
+
+        // Use some method to notify all the users
+        allUserIds.forEach(userId => {
+            serviceAPI.dispatch(notifyUser(userId, `New message in conversation ${conversationId}`));
+        });
+
+        // Commit the transaction
+        serviceAPI.commitTransaction(transaction);
+
+    } catch (error) {
+      // Rollback and report the error
+      serviceAPI.rollbackTransaction(transaction, error);
+      serviceAPI.dispatch(serviceAPI.error(error));
     }
   }
 );
+
+
 ```
