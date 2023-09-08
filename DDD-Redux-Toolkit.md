@@ -54,7 +54,7 @@ const conversation = createAggregate({
         name: 'conversation',
         plural: 'conversations',
         actions: {
-        addMessage: async (sender, messageContent, entityAPI) => {
+            addMessage: async (sender, messageContent, entityAPI) => {
                 const id = generateId(sender, message);
                 const payload = {
                     id,
