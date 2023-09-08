@@ -51,7 +51,7 @@ const addMessageToConversation = createService(
         serviceAPI.users.repository.selectById(senderId)
     );
 
-    // from this point on, domain events are recorded until the
+    // let the entity handle the dirty work
     serviceAPI.dispatch(conversation.addMessage(sender, messageContent));
   }
 );
@@ -83,6 +83,7 @@ const addMessageAndNotifyUsers = createService(
 
         // Use some method to notify all the users
         allUserIds.forEach(userId => {
+            // uses the domain service to notify users
             serviceAPI.dispatch(notifyUser(userId, `New message in conversation ${conversationId}`));
         });
 
